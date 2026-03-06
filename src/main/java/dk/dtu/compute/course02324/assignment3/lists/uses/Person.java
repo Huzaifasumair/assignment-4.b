@@ -8,7 +8,7 @@ public class Person implements Comparable<Person> {
 
     final public String name;
 
-    final public double weight;
+    public double weight;
 
     private int age = 0;
 
@@ -93,6 +93,7 @@ public class Person implements Comparable<Person> {
     }
 
     public int getAge(){
+
         return age;
     }
 
@@ -102,4 +103,14 @@ public class Person implements Comparable<Person> {
         } this.age = age;
     }
 
+    public double getWeight() {
+        return weight;
+    }
+
+    public void setWeight(double weight) {
+        if (weight < 0){
+            throw new IllegalArgumentException("weight must be greater then 0");
+    }
+        this.weight = weight;
+    }
 }

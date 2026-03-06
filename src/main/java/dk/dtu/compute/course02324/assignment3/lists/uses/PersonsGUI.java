@@ -173,6 +173,20 @@ public class PersonsGUI extends GridPane {
                     update();
                 });
 
+        Button timePassButton = new Button("Time pass");
+        timePassButton.setOnAction(
+                e ->{
+                    persons.forEach(person -> {
+                        person.setAge(person.getAge() + 1);
+                        if (person.getAge() > 30) {
+                        person.setWeight(person.getWeight() * 1.08);
+                        }
+                        persons.removeIf(p -> p.getAge() >=99);
+                        update();
+                    });
+                }
+        );
+
         Label nameLabel = new Label("Name:");
         Label weightLabel = new Label("Weight:");
         Label ageLabel = new Label("age:");
@@ -190,7 +204,7 @@ public class PersonsGUI extends GridPane {
         // combines the above elements into vertically arranged boxes
         // which are then added to the left column of the grid pane
         VBox actionBox = new VBox(personTextInfo, personInfo, addButton, addAdIndexBox, sortButton,
-                clearButton, averageWeight, mostName, minAgeLabel, maxAgeLabel);
+                clearButton, averageWeight, mostName, minAgeLabel, maxAgeLabel, timePassButton);
         actionBox.setSpacing(10.0);
         this.add(actionBox, 0, 0);
 
