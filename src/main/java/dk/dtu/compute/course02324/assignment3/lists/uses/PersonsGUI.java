@@ -10,9 +10,8 @@ import javafx.scene.layout.VBox;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * A GUI element that is allows the user to interact and
@@ -254,22 +253,13 @@ public class PersonsGUI extends GridPane {
     private void update() {
         personsPane.getChildren().clear();
 
-        double totalWeight = 0;
 
-        // creating a hashmap
-        Map<String, Integer> nameCounts = new HashMap<>();
 
         // adds all persons to the list in the personsPane (with
         // a delete button in front of it)
         for (int i=0; i < persons.size(); i++) {
             Person person = persons.get(i);
 
-            // calculates the total weight of all the persons in the list
-            totalWeight += person.weight;
-
-            // 2) Count names
-            String name = person.name;
-            nameCounts.put(name, nameCounts.getOrDefault(name, 0) + 1);
 
             Label personLabel = new Label(i + ": " + person.toString());
             Button deleteButton = new Button("Delete");
@@ -301,19 +291,25 @@ public class PersonsGUI extends GridPane {
 
             int minAge = persons.stream().mapToInt(p -> p.getAge()).min().getAsInt();
             int maxAge = persons.stream().mapToInt(p -> p.getAge()).max().getAsInt();
-            // Find most frequent name
-            String mostFrequent = null;
-            int MaxCount = 0;
 
-            // Iterate through the hash map to identify the name with the highest occurrence count
-            for (Map.Entry<String, Integer> entry : nameCounts.entrySet()) {
-                // If the current name's count exceeds the highest count found so far, update it
-                if (entry.getValue() > MaxCount) {
-                    MaxCount = entry.getValue();
-                    mostFrequent = entry.getKey();
-                }
+            // Find the most frequent name in the persons list using streams.
+            // 1. Convert the list of persons into a stream.
+            // 2. Grouping them by name
+            // 3. Counting how many times each name appears
+            // 4. Converting the map into entries
+            // 5. Finding the entry with the highest count
+            // 6. If no entry exists (e.g., empty list), return null.
+
+            Map.Entry<String, Long> mostFrequentEntry = persons.stream().
+                    collect(Collectors.groupingBy(p -> p.name, Collectors.counting())).entrySet()
+                            .stream().max(Map.Entry.comparingByValue()).orElse(null);
+
+            if (mostFrequentEntry != null){
+                mostName.setText("Most occurring name: " + mostFrequentEntry.getKey() + " " +
+                        "(" + mostFrequentEntry.getValue() + "x)");
+            }else {
+                mostName.setText("Most occurring name: <name>");
             }
-            mostName.setText("Most occurring name: " + mostFrequent + " (" + MaxCount + "x)");
 
 
             minAgeLabel.setText("Min age: " + minAge);
