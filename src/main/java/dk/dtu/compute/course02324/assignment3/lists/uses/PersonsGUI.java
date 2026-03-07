@@ -278,7 +278,6 @@ public class PersonsGUI extends GridPane {
             int minAge = persons.stream().mapToInt(p -> p.getAge()).min().getAsInt();
             int maxAge = persons.stream().mapToInt(p -> p.getAge()).max().getAsInt();
 
-
             // Find the most frequent name in the persons list using streams.
             // 1. Convert the list of persons into a stream.
             // 2. Grouping them by name
